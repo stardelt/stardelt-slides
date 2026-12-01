@@ -12,7 +12,7 @@
 <div class="reveal"><div class="slides">
 <section class="sd sd-cover">
 <img class="sd-wordmark" src="../shared/logo-wordmark-dark.svg" alt="stardelt">
-<p class="sd-kicker">Martin’s experiences · November 2026</p>
+<p class="sd-kicker">Martin’s experiences · December 2026</p>
 <h1>The dark factory.</h1>
 <p class="sd-lead">How agents build stardelt around the clock, and how one person stays in charge.</p>
 <aside class="notes">A field report about the build plane: the agents that develop stardelt. They run on my workstation and never ship with the product. stardelt does ship agents for its customers, but that is a different talk. “Dark” means the factory runs at night with the lights off. It does not mean nobody is watching, and the second half of this talk shows how.</aside>
@@ -27,9 +27,26 @@
 <section class="sd">
 <h2>The whole factory on one slide.</h2>
 <div class="sd-figure">
-<img src="img/factory-map.svg" alt="The dark factory. Across the top: you decide, answer one plain question and merge every rule change, and read the morning digest. Below, four stages from left to right. Shape: the visionist, the hourly architect and a preflight check on every ticket. Build: the ready queue, the runner, two implementer sessions and a pull request with green CI. Ship: a risk check, a reviewer on another model for risky changes, merge, pin and roll out to the lab, and a live check. Learn: hand-backs with their class, the scoreboard, proposed rules and lessons.md with at most 40 rules, which loops back to check the next ticket.">
+<img src="img/factory-map.svg" alt="The dark factory. Across the top: you decide, answer one plain question and merge every rule change, and read the morning digest. Below, four stages from left to right. Shape: the visionist, the hourly architect and a preflight check on every ticket. Build: the ready queue, the runner, three implementer sessions and a pull request with green CI. Ship: a risk check, a reviewer on another model family (Hy4) for risky changes, merge, pin and roll out to the lab, and a live check. Learn: hand-backs with their class, the scoreboard, proposed rules and lessons.md with at most 40 rules, which loops back to check the next ticket.">
 </div>
 <aside class="notes">Four stages, left to right. Shape turns an idea into a ticket. Build turns a ticket into a pull request. Ship takes it to the lab and checks it there. Learn turns every failure into a rule that checks the next ticket. I sit across the top. Every section starts with this picture, with its stage lit.</aside>
+</section>
+
+<section class="sd">
+<h2>Who loads what, does what, and talks to whom.</h2>
+<div class="sd-figure">
+<img src="img/big-picture-map.svg" style="max-height:800px" alt="The big picture. Left, what the agents read: AGENTS.md, the prompts, the master spec and decisions, the visionist's handoffs, lessons.md, the house skills and the visionist's memory. Middle, who works: the visionist on Claude Opus with you; the architect on DeepSeek V4.1 Flash every hour; the runner and the preflight script with no model; three implementer sessions on DeepSeek, each with two read-only subagents, a DeepSeek spec-keeper for unclear steps and a Hy4 reviewer for risky diffs; and the digest, timers and nightly holdout with no model. Right, where they act: GitHub, the only place they meet, and the lab cluster.">
+</div>
+<aside class="notes">This is the whole build plane on one picture. Read it from the top: I give ideas and answers to the visionist, which is Claude and works with me. It writes handoffs and design tickets. The architect, DeepSeek, turns them into ready tickets every hour. A script checks each ticket, the runner starts one implementer session per ticket, and the implementer may ask two read-only helpers: a second DeepSeek when a step is unclear, and Hy4 from another vendor when the diff is risky. Everything they produce lands on GitHub or on the lab cluster. The full-size picture is in the deck's img folder as big-picture.svg.</aside>
+</section>
+
+<section class="sd">
+<h2>No step is judged by its author.</h2>
+<div class="sd-figure">
+<img src="img/big-picture-checks.svg" alt="Seven checks in the order a ticket meets them. 1, the ticket: a preflight script, no model. 2, an unclear step: the spec-keeper, DeepSeek, read-only. 3, the code: CI, no model. 4, a risky diff: the reviewer, Hy4, another model family; a blocking finding is fixed and reviewed once more, a second one sends the ticket back. 5, done: the architect checks merged work on the live lab. 6, the product: the nightly holdout in a real browser, code the agents cannot edit. 7, the rules: only you merge changes to lessons, prompts and agent files.">
+</div>
+<p class="sd-foot">Claude plans, DeepSeek builds, Hy4 attacks the risky diffs, and checks without any model have the last word.</p>
+<aside class="notes">This is how the models challenge each other. The cheap model that writes the code is never the one that judges it. Unclear steps go to a second, read-only DeepSeek that checks the ticket against the master spec; risky diffs go to Hy4, a different vendor with different blind spots, which cannot edit anything; and three checks use no model at all: the ticket preflight, CI, and the nightly browser journey through the public demo. The architect re-checks "done" on the live lab, and the rules themselves only change when I merge them.</aside>
 </section>
 
 <section class="sd sd-section">
@@ -46,11 +63,11 @@
 <tr><th>Role</th><th>Runs as</th><th>When</th><th>Never</th></tr>
 <tr><td>Visionist</td><td>Claude Code, Opus</td><td>with me, and every 2 hours</td><td class="sd-mute">writes code</td></tr>
 <tr><td>Architect</td><td>opencode, DeepSeek V4.1 Flash</td><td>every hour, on a timer</td><td class="sd-mute">implements</td></tr>
-<tr><td>Implementer</td><td>the same model, low effort</td><td>one session per ticket, 2 at once</td><td class="sd-mute">changes a decision</td></tr>
-<tr><td>Reviewer</td><td>a model from another family</td><td>risky pull requests only</td><td class="sd-mute">merges</td></tr>
+<tr><td>Implementer</td><td>the same model, maximum effort</td><td>one session per ticket, 3 at once</td><td class="sd-mute">changes a decision</td></tr>
+<tr><td>Reviewer</td><td>Hy4, another model family</td><td>risky pull requests only</td><td class="sd-mute">merges</td></tr>
 <tr><td>Deep review</td><td>Claude Fable</td><td>once a week, five hours</td><td class="sd-mute">ships anything</td></tr>
 </table>
-<aside class="notes">Each role has one job and one thing it must never do. That rule did more for quality than any model upgrade. The reviewer is new: it reads only the pull requests that can hurt, on a different model family from the one that wrote them.</aside>
+<aside class="notes">Each role has one job and one thing it must never do. That rule did more for quality than any model upgrade. The reviewer reads only the pull requests that can hurt, on a different model family from the one that wrote them: DeepSeek writes, Hy4 challenges. Two families disagree in useful places; one stronger model mostly agrees with itself. We tried a bigger DeepSeek for the architect and went back: the newer Flash is as good at agentic coding and costs about forty times less of the subscription.</aside>
 </section>
 
 <section class="sd">
@@ -106,6 +123,35 @@
 </div>
 </div>
 <aside class="notes">Each session gets its own worktree, opens a pull request, waits for CI and merges. The runner ends a session as soon as its issue is closed, so a finished session cannot hold a slot.</aside>
+</section>
+
+<section class="sd">
+<p class="sd-kicker">One real ticket · stardelt#2545 · 1 December</p>
+<h2>13 minutes from claim to close.</h2>
+<div class="sd-steps">
+<div>
+<p class="sd-num">13:56</p>
+<h3>Claimed</h3>
+<p>The runner posts “claiming” and starts one session in its own worktree.</p>
+</div>
+<div>
+<p class="sd-num">14:03</p>
+<h3>Pull request</h3>
+<p>One file, +106 −10. The ticket’s checks ran first: 974 tests, lint, the CRD diff.</p>
+</div>
+<div>
+<p class="sd-num">14:08</p>
+<h3>Merged</h3>
+<p>7 of 7 checks green. Not risky, so no second model.</p>
+</div>
+<div>
+<p class="sd-num">14:09</p>
+<h3>Closed</h3>
+<p>Every command and its output on the ticket. The slot goes to the next one.</p>
+</div>
+</div>
+<p class="sd-foot">The architect wrote it on 29 November. It waited two days in the queue: most of a ticket’s life is waiting.</p>
+<aside class="notes">This is what the black box does, for one ticket, read off its GitHub timeline. The architect wrote it with the exact file and function and the commands that prove it, so a cheap model at maximum effort did it in seven minutes. Nobody touched it. The interesting number is the wait: two days in the queue, because the lab was being rebuilt. A fix like this one still needs the architect's live check on the lab before it counts as done.</aside>
 </section>
 
 <section class="sd">
@@ -174,7 +220,7 @@
 <div class="sd-card">
 <p class="sd-kicker">This morning</p>
 <h3>the runner ran scripts from four hours earlier.</h3>
-<p>Fix, ticketed: its checkout follows main on every pass.</p>
+<p>Fix: its checkout follows main on every pass.</p>
 </div>
 </div>
 <aside class="notes">The most common failure is not broken code. It is correct code that never reached the cluster. So every hour the architect checks recent deliveries against the live lab, and a ticket’s Verify section runs there.</aside>
@@ -221,6 +267,27 @@
 </div>
 <p class="sd-punch">The architect’s instructions were 10,960 lines this morning, mostly its own diary. Now they are 161.</p>
 <aside class="notes">A short, curated list beats a growing log. The agents read lessons.md before they write a ticket. They may count, and they may propose. They may not change their own rules.</aside>
+</section>
+
+<section class="sd">
+<p class="sd-kicker">Next</p>
+<h2>Skills that learn, models that disagree, a budget it watches.</h2>
+<div class="sd-cards">
+<div class="sd-card">
+<h3>A skill library</h3>
+<p>How we add a service or change an API, as skills every agent loads. A failure proposes a change to a skill. It stays on trial until a later session used it and merged green.</p>
+</div>
+<div class="sd-card">
+<h3>Adversarial review</h3>
+<p>The reviewer always runs on another model than the author. A bigger change gets more lenses: sceptic, architect, minimalist. It gives a verdict, never edits.</p>
+</div>
+<div class="sd-card">
+<h3>A budget guard</h3>
+<p>The fleet reads its own subscription use per window and stops starting sessions before a limit, instead of failing halfway.</p>
+</div>
+</div>
+<p class="sd-foot">After poteto’s adversarial-review and brainmaxxing skills, both MIT.</p>
+<aside class="notes">The playbook taught the factory to write better tickets. The next step teaches it to build better: the house skills already exist, and now every agent finds them. The learning loop follows poteto's brainmaxxing: reflect after a session, prune periodically, and turn a lesson into a script or a lint rule before writing it down as prose. Adversarial review follows poteto's noodle. The budget guard exists because a stronger model drains a shared subscription fast, and a session that dies at the limit wastes the whole ticket.</aside>
 </section>
 
 <section class="sd">
@@ -312,14 +379,15 @@
 </section>
 
 <section class="sd">
-<h2>One workstation, five units.</h2>
+<h2>One workstation, six units.</h2>
 <table>
 <tr><th>Unit</th><th>Does</th><th>Bounds</th></tr>
-<tr><td>runner</td><td>Always on. Fills a free slot within 20 seconds.</td><td>2 sessions, 12 GB, 6 cores</td></tr>
-<tr><td>architect</td><td>On the hour, every hour.</td><td>1 session, 6 GB, 2 cores</td></tr>
+<tr><td>runner</td><td>Always on. Fills a free slot within 20 seconds.</td><td>3 sessions, 12 GB, 4 cores</td></tr>
+<tr><td>architect</td><td>On the hour, every hour.</td><td>1 session, 6 GB, 1.5 cores</td></tr>
 <tr><td>digest</td><td>06:30 every morning.</td><td>—</td></tr>
 <tr><td>project-sync</td><td>Daily: every open issue on the board.</td><td>—</td></tr>
 <tr><td>gc</td><td>Daily: build caches and agent scratch.</td><td>—</td></tr>
+<tr><td>scenarios</td><td>04:00 nightly: a demo journey in a real browser, scored.</td><td>—</td></tr>
 </table>
 <p class="sd-foot">I watch from anywhere: a terminal workspace, a private network, and a phone notification when an agent waits for me.</p>
 <aside class="notes">systemd user units, nothing fancy. The caps are there because the platform’s own Kubernetes runs on the same machine. The model is pinned in the unit, there are two attempts per ticket, one compile cache serves every session, and a runner restart leaves running sessions alone. I watch from anywhere: herdr on tmux keeps every agent’s pane alive, Tailscale and mosh reach it from the laptop or the phone, and a small hook pushes a notification when a session waits for me.</aside>
@@ -359,7 +427,8 @@
 <p>Fix: the queue skips anything waiting for me.</p>
 </div>
 </div>
-<aside class="notes">Every rule in this setup was paid for by something that broke. The last one is from this week: a ticket waiting for my merge looked ready, so the runner kept starting sessions that could only give it back.</aside>
+<p class="sd-punch">The lab’s disk died. Tickets, rules and code lived on GitHub: two days later the factory ran again on a new machine.</p>
+<aside class="notes">Every rule in this setup was paid for by something that broke. A ticket waiting for my merge looked ready, so the runner kept starting sessions that could only give it back. And at the end of November the lab’s SSD died. Everything that decides — tickets, rules, prompts, code — was on GitHub, so the rebuild took two days, not weeks. What we lost were a few agent files that lived only on that disk; they go into git next.</aside>
 </section>
 
 <section class="sd">

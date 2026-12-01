@@ -49,7 +49,7 @@
 <rect class="box" x="467" y="250" width="260" height="70" rx="10"/><text class="n" x="487" y="281">Ready queue</text><text class="m" x="487" y="305">target: 12 tickets</text>
 <rect class="box" x="467" y="350" width="260" height="70" rx="10"/><text class="n" x="487" y="381">Runner</text><text class="m" x="487" y="405">fills a free slot in 20 s</text>
 <path class="ln" d="M597 320 V346" marker-end="url(#a)"/>
-<rect class="box" x="467" y="450" width="260" height="70" rx="10"/><text class="n" x="487" y="481">Implementer × 2</text><text class="m" x="487" y="505">one ticket, one worktree</text>
+<rect class="box" x="467" y="450" width="260" height="70" rx="10"/><text class="n" x="487" y="481">Implementer × 3</text><text class="m" x="487" y="505">one ticket, one worktree</text>
 <path class="ln" d="M597 420 V446" marker-end="url(#a)"/>
 <rect class="box" x="467" y="550" width="260" height="70" rx="10"/><text class="n" x="487" y="581">Pull request</text><text class="m" x="487" y="605">CI must be green</text>
 <path class="ln" d="M597 520 V546" marker-end="url(#a)"/>
@@ -59,7 +59,7 @@
 <rect class="panel" x="810" y="170" width="345" height="570" rx="14"/>
 <text class="h" x="834" y="208">03 SHIP</text>
 <rect class="box" x="852" y="250" width="260" height="70" rx="10"/><text class="n" x="872" y="281">Risk check</text><text class="m" x="872" y="305">security, CRDs, sign-in, CI</text>
-<rect class="box dash" x="852" y="350" width="260" height="70" rx="10"/><text class="n" x="872" y="381">Reviewer</text><text class="m" x="872" y="405">another model, risky only</text>
+<rect class="box dash" x="852" y="350" width="260" height="70" rx="10"/><text class="n" x="872" y="381">Reviewer</text><text class="m" x="872" y="405">Hy4, another family, risky only</text>
 <path class="ln" d="M982 320 V346" marker-end="url(#a)"/>
 <rect class="box" x="852" y="450" width="260" height="70" rx="10"/><text class="n" x="872" y="481">Merge</text><text class="m" x="872" y="505">squash, on green</text>
 <path class="ln" d="M982 420 V446" marker-end="url(#a)"/>
