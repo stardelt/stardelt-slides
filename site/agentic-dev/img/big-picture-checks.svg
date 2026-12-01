@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" width="1600" height="620" role="img" aria-labelledby="ct cd">
+<title id="ct">Who checks whom</title>
+<desc id="cd">Seven checks in the order a ticket meets them; each is a different model or no model at all.</desc>
+<defs><marker id="a-8e949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e949e"/></marker></defs>
+<rect x="0" y="0" width="1600" height="620" rx="20" fill="#18191b" stroke="#18191b" stroke-width="1.5"/>
+<rect x="20" y="20" width="370" height="270" rx="14" fill="#1f2124" stroke="#9aa1ad" stroke-width="2"/>
+<text x="42" y="56" font-size="13" fill="#9aa1ad" font-weight="700" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing="2">1 · CHECKS THE TICKET</text>
+<text x="42" y="100" font-size="32" fill="#e8eaed" font-weight="700" text-anchor="start" font-family="'Space Grotesk', Inter, sans-serif" >Preflight</text>
+<rect x="42" y="116" width="89" height="26" rx="13" fill="none" stroke="#9aa1ad" stroke-width="1.5"/>
+<text x="53" y="134" font-size="14" fill="#9aa1ad" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >no model</text>
+<text x="42" y="180" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >steps, files, paths on main,</text>
+<text x="42" y="207" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >commands, twins</text>
+<text x="42" y="242" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >fail → parked, no session</text>
+<text x="42" y="269" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >spent</text>
+<rect x="420" y="20" width="370" height="270" rx="14" fill="#1f2124" stroke="#6cc3a0" stroke-width="2"/>
+<text x="442" y="56" font-size="13" fill="#6cc3a0" font-weight="700" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing="2">2 · CHECKS AN UNCLEAR STEP</text>
+<text x="442" y="100" font-size="32" fill="#e8eaed" font-weight="700" text-anchor="start" font-family="'Space Grotesk', Inter, sans-serif" >Spec-keeper</text>
+<rect x="442" y="116" width="181" height="26" rx="13" fill="none" stroke="#6cc3a0" stroke-width="1.5"/>
+<text x="453" y="134" font-size="14" fill="#6cc3a0" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >DeepSeek, read-only</text>
+<text x="442" y="180" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >checks it against main, the</text>
+<text x="442" y="207" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >master spec, the decisions</text>
+<text x="442" y="242" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >cannot change scope; its</text>
+<text x="442" y="269" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >answer is re-checked</text>
+<rect x="820" y="20" width="370" height="270" rx="14" fill="#1f2124" stroke="#9aa1ad" stroke-width="2"/>
+<text x="842" y="56" font-size="13" fill="#9aa1ad" font-weight="700" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing="2">3 · CHECKS THE CODE</text>
+<text x="842" y="100" font-size="32" fill="#e8eaed" font-weight="700" text-anchor="start" font-family="'Space Grotesk', Inter, sans-serif" >CI</text>
+<rect x="842" y="116" width="89" height="26" rx="13" fill="none" stroke="#9aa1ad" stroke-width="1.5"/>
+<text x="853" y="134" font-size="14" fill="#9aa1ad" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >no model</text>
+<text x="842" y="180" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >build, tests, lint, golden</text>
+<text x="842" y="207" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >values on every PR</text>
+<text x="842" y="242" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >red → no merge</text>
+<rect x="1220" y="20" width="370" height="270" rx="14" fill="#1f2124" stroke="#c48ad8" stroke-width="2"/>
+<text x="1242" y="56" font-size="13" fill="#c48ad8" font-weight="700" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing="2">4 · CHECKS A RISKY DIFF</text>
+<text x="1242" y="100" font-size="32" fill="#e8eaed" font-weight="700" text-anchor="start" font-family="'Space Grotesk', Inter, sans-serif" >Reviewer</text>
+<rect x="1242" y="116" width="47" height="26" rx="13" fill="none" stroke="#c48ad8" stroke-width="1.5"/>
+<text x="1253" y="134" font-size="14" fill="#c48ad8" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >Hy4</text>
+<text x="1242" y="180" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >security, CRDs, sign-in, Spark</text>
+<text x="1242" y="207" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >front, CI files, breaking</text>
+<text x="1242" y="242" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >blocking → fix, once more; 2nd</text>
+<text x="1242" y="269" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >→ back</text>
+<rect x="220" y="320" width="370" height="270" rx="14" fill="#1f2124" stroke="#6cc3a0" stroke-width="2"/>
+<text x="242" y="356" font-size="13" fill="#6cc3a0" font-weight="700" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing="2">5 · CHECKS “DONE”</text>
+<text x="242" y="400" font-size="32" fill="#e8eaed" font-weight="700" text-anchor="start" font-family="'Space Grotesk', Inter, sans-serif" >Architect</text>
+<rect x="242" y="416" width="156" height="26" rx="13" fill="none" stroke="#6cc3a0" stroke-width="1.5"/>
+<text x="253" y="434" font-size="14" fill="#6cc3a0" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >DeepSeek, hourly</text>
+<text x="242" y="480" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >merged work on the live lab:</text>
+<text x="242" y="507" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >kubectl, make verify-*</text>
+<text x="242" y="542" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >broken → a bug with the</text>
+<text x="242" y="569" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >evidence</text>
+<rect x="620" y="320" width="370" height="270" rx="14" fill="#1f2124" stroke="#9aa1ad" stroke-width="2"/>
+<text x="642" y="356" font-size="13" fill="#9aa1ad" font-weight="700" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing="2">6 · CHECKS THE PRODUCT</text>
+<text x="642" y="400" font-size="32" fill="#e8eaed" font-weight="700" text-anchor="start" font-family="'Space Grotesk', Inter, sans-serif" >Holdout</text>
+<rect x="642" y="416" width="89" height="26" rx="13" fill="none" stroke="#9aa1ad" stroke-width="1.5"/>
+<text x="653" y="434" font-size="14" fill="#9aa1ad" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >no model</text>
+<text x="642" y="480" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >a real browser, every night,</text>
+<text x="642" y="507" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >code the agents cannot edit</text>
+<text x="642" y="542" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >score 0 → red flag in your</text>
+<text x="642" y="569" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >digest</text>
+<rect x="1020" y="320" width="370" height="270" rx="14" fill="#1f2124" stroke="#7a8aff" stroke-width="2"/>
+<text x="1042" y="356" font-size="13" fill="#7a8aff" font-weight="700" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing="2">7 · CHECKS THE RULES</text>
+<text x="1042" y="400" font-size="32" fill="#e8eaed" font-weight="700" text-anchor="start" font-family="'Space Grotesk', Inter, sans-serif" >You</text>
+<rect x="1042" y="416" width="173" height="26" rx="13" fill="none" stroke="#7a8aff" stroke-width="1.5"/>
+<text x="1053" y="434" font-size="14" fill="#7a8aff" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >with the visionist</text>
+<text x="1042" y="480" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >lessons, prompts and agent</text>
+<text x="1042" y="507" font-size="20" fill="#b0b5bd" font-weight="400" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >files arrive as PRs</text>
+<text x="1042" y="542" font-size="20" fill="#e8eaed" font-weight="600" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" >no agent merges its own rules</text>
+<path d="M392,190 L418,190" fill="none" stroke="#8e949e" stroke-width="2.2" marker-end="url(#a-8e949e)"/>
+<path d="M792,190 L818,190" fill="none" stroke="#8e949e" stroke-width="2.2" marker-end="url(#a-8e949e)"/>
+<path d="M1192,190 L1218,190" fill="none" stroke="#8e949e" stroke-width="2.2" marker-end="url(#a-8e949e)"/>
+<path d="M1405,292 L1405,306 L405,306 L405,318" fill="none" stroke="#8e949e" stroke-width="2.2" marker-end="url(#a-8e949e)"/>
+<path d="M592,490 L618,490" fill="none" stroke="#8e949e" stroke-width="2.2" marker-end="url(#a-8e949e)"/>
+<path d="M992,490 L1018,490" fill="none" stroke="#8e949e" stroke-width="2.2" marker-end="url(#a-8e949e)"/>
+</svg>

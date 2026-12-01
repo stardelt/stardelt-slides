@@ -32,6 +32,23 @@
 <aside class="notes">Four stages, left to right. Shape turns an idea into a ticket. Build turns a ticket into a pull request. Ship takes it to the lab and checks it there. Learn turns every failure into a rule that checks the next ticket. I sit across the top. Every section starts with this picture, with its stage lit.</aside>
 </section>
 
+<section class="sd">
+<h2>Who loads what, does what, and talks to whom.</h2>
+<div class="sd-figure">
+<img src="img/big-picture-map.svg" style="max-height:800px" alt="The big picture. Left, what the agents read: AGENTS.md, the prompts, the master spec and decisions, the visionist's handoffs, lessons.md, the house skills and the visionist's memory. Middle, who works: the visionist on Claude Opus with you; the architect on DeepSeek V4.1 Flash every hour; the runner and the preflight script with no model; three implementer sessions on DeepSeek, each with two read-only subagents, a DeepSeek spec-keeper for unclear steps and a Hy4 reviewer for risky diffs; and the digest, timers and nightly holdout with no model. Right, where they act: GitHub, the only place they meet, and the lab cluster.">
+</div>
+<aside class="notes">This is the whole build plane on one picture. Read it from the top: I give ideas and answers to the visionist, which is Claude and works with me. It writes handoffs and design tickets. The architect, DeepSeek, turns them into ready tickets every hour. A script checks each ticket, the runner starts one implementer session per ticket, and the implementer may ask two read-only helpers: a second DeepSeek when a step is unclear, and Hy4 from another vendor when the diff is risky. Everything they produce lands on GitHub or on the lab cluster. The full-size picture is in the deck's img folder as big-picture.svg.</aside>
+</section>
+
+<section class="sd">
+<h2>No step is judged by its author.</h2>
+<div class="sd-figure">
+<img src="img/big-picture-checks.svg" alt="Seven checks in the order a ticket meets them. 1, the ticket: a preflight script, no model. 2, an unclear step: the spec-keeper, DeepSeek, read-only. 3, the code: CI, no model. 4, a risky diff: the reviewer, Hy4, another model family; a blocking finding is fixed and reviewed once more, a second one sends the ticket back. 5, done: the architect checks merged work on the live lab. 6, the product: the nightly holdout in a real browser, code the agents cannot edit. 7, the rules: only you merge changes to lessons, prompts and agent files.">
+</div>
+<p class="sd-foot">Claude plans, DeepSeek builds, Hy4 attacks the risky diffs, and checks without any model have the last word.</p>
+<aside class="notes">This is how the models challenge each other. The cheap model that writes the code is never the one that judges it. Unclear steps go to a second, read-only DeepSeek that checks the ticket against the master spec; risky diffs go to Hy4, a different vendor with different blind spots, which cannot edit anything; and three checks use no model at all: the ticket preflight, CI, and the nightly browser journey through the public demo. The architect re-checks "done" on the live lab, and the rules themselves only change when I merge them.</aside>
+</section>
+
 <section class="sd sd-section">
 <div class="sd-row">
 <div><p class="sd-num">01</p><h2>Shape</h2><p class="sd-lead">An idea becomes a ticket a small model can build.</p></div>
