@@ -27,7 +27,7 @@
 <section class="sd">
 <h2>The whole factory on one slide.</h2>
 <div class="sd-figure">
-<img src="img/factory-map.svg" alt="The dark factory. Across the top: you decide, answer one plain question and merge every rule change, and read the morning digest. Below, four stages from left to right. Shape: the visionist, the hourly architect and a preflight check on every ticket. Build: the ready queue, the runner, two implementer sessions and a pull request with green CI. Ship: a risk check, a reviewer on another model for risky changes, merge, pin and roll out to the lab, and a live check. Learn: hand-backs with their class, the scoreboard, proposed rules and lessons.md with at most 40 rules, which loops back to check the next ticket.">
+<img src="img/factory-map.svg" alt="The dark factory. Across the top: you decide, answer one plain question and merge every rule change, and read the morning digest. Below, four stages from left to right. Shape: the visionist, the hourly architect and a preflight check on every ticket. Build: the ready queue, the runner, three implementer sessions and a pull request with green CI. Ship: a risk check, a reviewer on another model family (Hy4) for risky changes, merge, pin and roll out to the lab, and a live check. Learn: hand-backs with their class, the scoreboard, proposed rules and lessons.md with at most 40 rules, which loops back to check the next ticket.">
 </div>
 <aside class="notes">Four stages, left to right. Shape turns an idea into a ticket. Build turns a ticket into a pull request. Ship takes it to the lab and checks it there. Learn turns every failure into a rule that checks the next ticket. I sit across the top. Every section starts with this picture, with its stage lit.</aside>
 </section>
@@ -106,6 +106,35 @@
 </div>
 </div>
 <aside class="notes">Each session gets its own worktree, opens a pull request, waits for CI and merges. The runner ends a session as soon as its issue is closed, so a finished session cannot hold a slot.</aside>
+</section>
+
+<section class="sd">
+<p class="sd-kicker">One real ticket · stardelt#2545 · 1 December</p>
+<h2>13 minutes from claim to close.</h2>
+<div class="sd-steps">
+<div>
+<p class="sd-num">13:56</p>
+<h3>Claimed</h3>
+<p>The runner posts “claiming” and starts one session in its own worktree.</p>
+</div>
+<div>
+<p class="sd-num">14:03</p>
+<h3>Pull request</h3>
+<p>One file, +106 −10. The ticket’s checks ran first: 974 tests, lint, the CRD diff.</p>
+</div>
+<div>
+<p class="sd-num">14:08</p>
+<h3>Merged</h3>
+<p>7 of 7 checks green. Not risky, so no second model.</p>
+</div>
+<div>
+<p class="sd-num">14:09</p>
+<h3>Closed</h3>
+<p>Every command and its output on the ticket. The slot goes to the next one.</p>
+</div>
+</div>
+<p class="sd-foot">The architect wrote it on 29 November. It waited two days in the queue: most of a ticket’s life is waiting.</p>
+<aside class="notes">This is what the black box does, for one ticket, read off its GitHub timeline. The architect wrote it with the exact file and function and the commands that prove it, so a cheap model at maximum effort did it in seven minutes. Nobody touched it. The interesting number is the wait: two days in the queue, because the lab was being rebuilt. A fix like this one still needs the architect's live check on the lab before it counts as done.</aside>
 </section>
 
 <section class="sd">
