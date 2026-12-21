@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The dark factory, and how to join it</title>
-<meta name="description" content="How agents build stardelt around the clock, how one person stays in charge, and how you can build it with us. Content Apache 2.0.">
+<title>The dark factory: build-plane architecture</title>
+<meta name="description" content="How stardelt separates its build plane from the product and coordinates automated refinement, implementation, verification, and maintainer oversight. Content Apache 2.0.">
 <link rel="stylesheet" href="../vendor/reveal/reveal.css">
 <link rel="stylesheet" href="../shared/stardelt.css">
 </head>
@@ -12,502 +12,305 @@
 <div class="reveal"><div class="slides">
 <section class="sd sd-cover">
 <img class="sd-wordmark" src="../shared/logo-wordmark-dark.svg" alt="stardelt">
-<p class="sd-kicker">Martin’s experiences · December 2026</p>
-<h1>The dark factory.</h1>
-<p class="sd-lead">How agents build stardelt around the clock, and how one person stays in charge.</p>
-<aside class="notes">A field report about the build plane: the agents that develop stardelt. They run on my workstation and never ship with the product. stardelt does ship agents for its customers, but that is a different talk. “Dark” means the factory runs at night with the lights off. It does not mean nobody is watching, and the second half of this talk shows how.</aside>
-</section>
-
-<section class="sd sd-stat">
-<div class="sd-big">2,129</div>
-<p class="sd-lead">pull requests merged in 14 days, in public repositories.</p>
-<aside class="notes">Counted on GitHub for 6 to 20 November 2026. Another 370 went into the private design repository, and 1,812 issues were closed in the same two weeks. Most are small: one ticket, one pull request.</aside>
+<p class="sd-kicker">stardelt engineering · December 2026</p>
+<h1>The dark factory</h1>
+<p class="sd-lead">Architecture of the stardelt build plane: how automated agents refine, implement, verify, and learn under maintainer control.</p>
+<aside class="notes">A technical overview of stardelt's build plane: the local agents, scripts, and GitHub workflows used to develop the platform. The build plane runs on a single workstation and never ships with customer artifacts. Customer-facing agents inside the platform are a separate subsystem.</aside>
 </section>
 
 <section class="sd">
-<h2>The whole factory on one slide.</h2>
-<div class="sd-figure">
-<img src="img/factory-map.svg" alt="The dark factory. Across the top: you decide, answer one plain question and merge every rule change, and read the morning digest. Below, four stages from left to right. Shape: the visionist, the hourly architect and a preflight check on every ticket. Build: the ready queue, the runner, three implementer sessions and a pull request with green CI. Ship: a risk check, a reviewer on another model family (Hy4) for risky changes, merge, pin and roll out to the lab, and a live check. Learn: hand-backs with their class, the scoreboard, proposed rules and lessons.md with at most 40 rules, which loops back to check the next ticket.">
+<h2>Two separate planes</h2>
+<div class="sd-split">
+<div class="sd-card">
+<p class="sd-kicker">Product plane · ships to customers</p>
+<h3>Platform, operator, UI, and CLI</h3>
+<ul>
+<li>Kubernetes operator and Helm charts</li>
+<li>Iceberg, Lakekeeper, SeaweedFS, Trino, Keycloak, Airflow, Superset, Spark, and Nova</li>
+<li>Python CLI, MCP server, and customer Ask/Agent runtime</li>
+</ul>
 </div>
-<aside class="notes">Four stages, left to right. Shape turns an idea into a ticket. Build turns a ticket into a pull request. Ship takes it to the lab and checks it there. Learn turns every failure into a rule that checks the next ticket. I sit across the top. Every section starts with this picture, with its stage lit.</aside>
+<div class="sd-card">
+<p class="sd-kicker">Build plane · never ships</p>
+<h3>Development automation on the lab host</h3>
+<ul>
+<li>Prompts, OpenCode agent specs, and house skills</li>
+<li>Queue, quota guard, ticket preflight, and risk-review scripts</li>
+<li>Playwright holdout journeys and daily digest in a private repo</li>
+</ul>
+</div>
+</div>
+<p class="sd-foot">Build-plane files live outside product images and Helm charts; design notes stay in stardelt-internal.</p>
+<aside class="notes">Separating the product plane from the build plane keeps internal automation out of customer distributions while letting the development workflow iterate independently.</aside>
 </section>
 
 <section class="sd">
-<h2>Who loads what, does what, and talks to whom.</h2>
+<h2>Four stages and a control layer</h2>
 <div class="sd-figure">
-<img src="img/big-picture-map.svg" style="max-height:800px" alt="The big picture. Left, what the agents read: AGENTS.md, the prompts, the master spec and decisions, the visionist's handoffs, lessons.md, the house skills and the visionist's memory. Middle, who works: the visionist on Claude Opus with you; the architect on DeepSeek V4.1 Flash every hour; the runner and the preflight script with no model; three implementer sessions on DeepSeek, each with two read-only subagents, a DeepSeek spec-keeper for unclear steps and a Hy4 reviewer for risky diffs; and the digest, timers and nightly holdout with no model. Right, where they act: GitHub, the only place they meet, and the lab cluster.">
+<img src="img/factory-map.svg" alt="The dark factory overview. Across the top: the maintainer sets direction, answers plain questions, approves rule changes, and reads the 06:30 digest. Below, four stages from left to right. Shape: interactive visionist, periodic architect, and ticket preflight. Build: ordered ready queue, quota-aware runner, isolated implementer worktree, and pull request with CI. Ship: risk check, cross-family security reviewer and UI challenger, squash merge, image pin rollout, and live k3s plus nightly holdout verification. Learn: classified hand-backs, hit counts, proposed rules, and a capped lessons.md playbook feeding back into ticket checks.">
 </div>
-<aside class="notes">This is the whole build plane on one picture. Read it from the top: I give ideas and answers to the visionist, which is Claude and works with me. It writes handoffs and design tickets. The architect, DeepSeek, turns them into ready tickets every hour. A script checks each ticket, the runner starts one implementer session per ticket, and the implementer may ask two read-only helpers: a second DeepSeek when a step is unclear, and Hy4 from another vendor when the diff is risky. Everything they produce lands on GitHub or on the lab cluster. The full-size picture is in the deck's img folder as big-picture.svg.</aside>
+<aside class="notes">The workflow has four stages from left to right. Shape turns product direction into executable tickets. Build turns a ready ticket into a pull request. Ship gates risky diffs, merges, deploys to the dev lab, and verifies live. Learn classifies hand-backs and turns recurring failures into rules. The maintainer sits above all four stages.</aside>
 </section>
 
 <section class="sd">
-<h2>No step is judged by its author.</h2>
+<h2>Inputs, agents, scripts, and targets</h2>
 <div class="sd-figure">
-<img src="img/big-picture-checks.svg" alt="Seven checks in the order a ticket meets them. 1, the ticket: a preflight script, no model. 2, an unclear step: the spec-keeper, DeepSeek, read-only. 3, the code: CI, no model. 4, a risky diff: the reviewer, Hy4, another model family; a blocking finding is fixed and reviewed once more, a second one sends the ticket back. 5, done: the architect checks merged work on the live lab. 6, the product: the nightly holdout in a real browser, code the agents cannot edit. 7, the rules: only you merge changes to lessons, prompts and agent files.">
+<img src="img/big-picture-map.svg" style="max-height:800px" alt="System map of the stardelt build plane. Left column lists inputs loaded by roles: AGENTS.md, role contracts and .opencode/agents/*.md, master spec and gap decisions, visionist handoffs, lessons.md and lessons-hits.tsv, house skills, and the visionist skill. Center column lists workers: interactive Visionist in Antigravity with the maintainer, periodic Architect on DeepSeek V4.1 Flash at low effort, bash Runner and lint-ticket.sh preflight with no model, bounded Implementer with read-only Spec-keeper and Reviewer subagents, plus no-model Digest, systemd timers, and Playwright holdout. Right column lists targets: GitHub as the sole coordination bus and the local k3s lab cluster.">
 </div>
-<p class="sd-foot">Claude plans, DeepSeek builds, Hy4 attacks the risky diffs, and checks without any model have the last word.</p>
-<aside class="notes">This is how the models challenge each other. The cheap model that writes the code is never the one that judges it. Unclear steps go to a second, read-only DeepSeek that checks the ticket against the master spec; risky diffs go to Hy4, a different vendor with different blind spots, which cannot edit anything; and three checks use no model at all: the ticket preflight, CI, and the nightly browser journey through the public demo. The architect re-checks "done" on the live lab, and the rules themselves only change when I merge them.</aside>
+<aside class="notes">This diagram maps which files each role loads, which tools it can call, and where its outputs land. All durable state is written to GitHub or deployed to the local k3s lab cluster. The full-size graphic including the bottom check strip is stored in img/big-picture.svg.</aside>
+</section>
+
+<section class="sd">
+<h2>No step is judged by its author</h2>
+<div class="sd-figure">
+<img src="img/big-picture-checks.svg" alt="Seven ordered checks along a ticket's lifecycle. 1, Preflight script (no model) validates ticket structure and paths. 2, Spec-keeper (DeepSeek, read-only) checks unclear steps against main and the spec. 3, CI (no model) runs build, tests, lint, and golden checks. 4, Reviewer (Hy4 for security-critical diffs; free UI challenger against ui-guide.md) audits risky changes read-only. 5, Architect (DeepSeek, timer) verifies merged changes live on the k3s lab. 6, Holdout (no model, Playwright) runs nightly browser journeys from code agents cannot edit. 7, Maintainer approves all changes to lessons, prompts, and agent definitions.">
+</div>
+<p class="sd-foot">Deterministic scripts (preflight, CI, nightly Playwright holdout) gate model output; security diffs are reviewed by a separate model family.</p>
+<aside class="notes">Each stage is checked by a deterministic script, a read-only subagent, a different model family, or the maintainer. Implementers never merge rule changes and never validate their own security-critical diffs.</aside>
 </section>
 
 <section class="sd sd-section">
 <div class="sd-row">
-<div><p class="sd-num">01</p><h2>Shape</h2><p class="sd-lead">An idea becomes a ticket a small model can build.</p></div>
-<img src="img/factory-map-shape.svg" alt="The factory map with the Shape stage lit: visionist, architect, preflight." style="width:1060px;flex:none">
+<div><p class="sd-num">01</p><h2>Shape</h2><p class="sd-lead">Turning product goals into self-contained, executable tickets.</p></div>
+<img src="img/factory-map-shape.svg" alt="The factory map highlighting the Shape stage: Visionist, Architect, and Preflight." style="width:1060px;flex:none">
 </div>
-<aside class="notes">The expensive thinking happens here, once, so that the building can be cheap.</aside>
+<aside class="notes">Design decisions and file-level specification happen before implementation starts so execution can run on a small, low-effort model.</aside>
 </section>
 
 <section class="sd">
-<h2>Five roles, one person who decides.</h2>
+<h2>Roles, models, and boundaries</h2>
 <table>
-<tr><th>Role</th><th>Runs as</th><th>When</th><th>Never</th></tr>
-<tr><td>Visionist</td><td>Claude Code, Opus</td><td>with me, and every 2 hours</td><td class="sd-mute">writes code</td></tr>
-<tr><td>Architect</td><td>opencode, DeepSeek V4.1 Flash</td><td>every hour, on a timer</td><td class="sd-mute">implements</td></tr>
-<tr><td>Implementer</td><td>the same model, maximum effort</td><td>one session per ticket, 3 at once</td><td class="sd-mute">changes a decision</td></tr>
-<tr><td>Reviewer</td><td>Hy4, another model family</td><td>risky pull requests only</td><td class="sd-mute">merges</td></tr>
-<tr><td>Deep review</td><td>Claude Fable</td><td>once a week, five hours</td><td class="sd-mute">ships anything</td></tr>
+<tr><th>Role</th><th>Runtime and model</th><th>Trigger</th><th>Boundary</th></tr>
+<tr><td>Visionist (PO)</td><td>Antigravity (interactive)</td><td>With maintainer</td><td class="sd-mute">Does not push directly to product main</td></tr>
+<tr><td>Architect</td><td>OpenCode · DeepSeek V4.1 Flash (low)</td><td>Systemd timer (4 h)</td><td class="sd-mute">Does not implement ready tickets</td></tr>
+<tr><td>Implementer</td><td>OpenCode · DeepSeek V4.1 Flash (low)</td><td>Runner, 1 worker</td><td class="sd-mute">Does not alter recorded decisions</td></tr>
+<tr><td>Security reviewer</td><td>OpenCode · Hy4 (cross-family)</td><td>Security-critical PRs</td><td class="sd-mute">Read-only; cannot edit or merge</td></tr>
+<tr><td>UI challenger</td><td>OpenCode · free UI model</td><td>Frontend PRs</td><td class="sd-mute">Read-only; checks against ui-guide.md</td></tr>
 </table>
-<aside class="notes">Each role has one job and one thing it must never do. That rule did more for quality than any model upgrade. The reviewer reads only the pull requests that can hurt, on a different model family from the one that wrote them: DeepSeek writes, Hy4 challenges. Two families disagree in useful places; one stronger model mostly agrees with itself. We tried a bigger DeepSeek for the architect and went back: the newer Flash is as good at agentic coding and costs about forty times less of the subscription.</aside>
+<p class="sd-foot">All four OpenCode agent definitions (architect, implementer, spec-keeper, reviewer) are versioned in git with explicit step caps and secret-path denies.</p>
+<aside class="notes">Each role has an explicit scope boundary enforced by both prompts and OpenCode tool permissions. Implementer sessions run at 90 steps max with web disabled; architect runs at 60 steps max with web disabled; spec-keeper and reviewer are read-only at 15 and 25 steps.</aside>
 </section>
 
 <section class="sd">
-<h2>They meet on GitHub, never directly.</h2>
+<h2>GitHub is the only coordination bus</h2>
 <div class="sd-cards">
 <div class="sd-card">
 <h3><code>ready-to-implement</code></h3>
-<p>A small model can build it. Files, symbols, checks, no open question.</p>
+<p>Passed preflight. Exact files, symbols, verification commands, and no open questions.</p>
 </div>
 <div class="sd-card">
 <h3><code>claiming</code></h3>
-<p>One ticket, one session. Nothing is built twice.</p>
+<p>Active lock comment posted by the runner before launching a worktree session.</p>
 </div>
 <div class="sd-card">
 <h3><code>blocked</code></h3>
-<p>A step was wrong. The session says why and stops instead of improvising.</p>
+<p>A step or assumption failed. The session records the cause and exits instead of guessing.</p>
 </div>
 <div class="sd-card">
 <h3><code>needs-maintainer</code></h3>
-<p>It waits for me, with one plain question.</p>
+<p>Paused for a human decision with a structured question and options.</p>
 </div>
 </div>
-<aside class="notes">No agent calls another one. The hand-off is a label on a ticket, so everything is visible and can be replayed later.</aside>
+<p class="sd-foot">Lanes do not call each other directly. Every state transition is an auditable GitHub label, comment, or pull request.</p>
+<aside class="notes">Using GitHub issues and labels as the state machine makes every transition inspectable, prevents duplicate work across sessions, and lets the entire local workstation be rebuilt without losing queue state.</aside>
 </section>
 
-<section class="sd sd-quote">
-<blockquote>A ticket is ready when a small model can build it without asking a question.</blockquote>
-<aside class="notes">Every step names a real file and symbol, with the file’s hash on main, so a stale ticket is caught before work starts. Verify gives exact commands. Open questions is empty. Write it like that, and a cheap model at low effort does the work.</aside>
+<section class="sd">
+<h2>Ticket contract before dispatch</h2>
+<div class="sd-cards">
+<div class="sd-card">
+<h3>Exact scope and paths</h3>
+<p>Lists repository-relative file paths, target symbols, and references to recorded design decisions rather than vague component names.</p>
+</div>
+<div class="sd-card">
+<h3>Executable verification</h3>
+<p>Specifies exact shell commands and expected output in a Verify section so completion is objective and repeatable.</p>
+</div>
+<div class="sd-card">
+<h3>Single PR, zero open questions</h3>
+<p>Every open question is resolved before adding <code>ready-to-implement</code>. One ticket maps cleanly to one scoped pull request.</p>
+</div>
+</div>
+<aside class="notes">Tickets are written to a strict specification so a low-effort model can execute them deterministically in a single worktree without inventing architecture or guessing test commands.</aside>
 </section>
 
 <section class="sd sd-section">
 <div class="sd-row">
-<div><p class="sd-num">02</p><h2>Build</h2><p class="sd-lead">The runner never sleeps, and never starts a bad ticket.</p></div>
-<img src="img/factory-map-build.svg" alt="The factory map with the Build stage lit: ready queue, runner, implementers, pull request." style="width:1060px;flex:none">
+<div><p class="sd-num">02</p><h2>Build</h2><p class="sd-lead">Quota-aware dispatch, ticket preflight, and isolated worktree sessions.</p></div>
+<img src="img/factory-map-build.svg" alt="The factory map highlighting the Build stage: ready queue, runner, implementer, and pull request." style="width:1060px;flex:none">
 </div>
-<aside class="notes">From ready ticket to green pull request, with nobody watching.</aside>
+<aside class="notes">The Build stage turns a validated ticket into a tested pull request using deterministic bash orchestration around a bounded model session.</aside>
 </section>
 
 <section class="sd">
-<h2>One ticket, one session, one pull request.</h2>
-<div class="sd-cards">
-<div class="sd-card">
-<h3>20 s</h3>
-<p>A free slot is filled within twenty seconds, day and night.</p>
-</div>
-<div class="sd-card">
-<h3>2 tries</h3>
-<p>Then the ticket is parked for a person. No third guess.</p>
-</div>
-<div class="sd-card">
-<h3>30 min</h3>
-<p>About that long from ready to closed, over the last 14 days.</p>
-</div>
-</div>
-<aside class="notes">Each session gets its own worktree, opens a pull request, waits for CI and merges. The runner ends a session as soon as its issue is closed, so a finished session cannot hold a slot.</aside>
-</section>
-
-<section class="sd">
-<p class="sd-kicker">One real ticket · stardelt#2545 · 1 December</p>
-<h2>13 minutes from claim to close.</h2>
-<div class="sd-steps">
-<div>
-<p class="sd-num">13:56</p>
-<h3>Claimed</h3>
-<p>The runner posts “claiming” and starts one session in its own worktree.</p>
-</div>
-<div>
-<p class="sd-num">14:03</p>
-<h3>Pull request</h3>
-<p>One file, +106 −10. The ticket’s checks ran first: 974 tests, lint, the CRD diff.</p>
-</div>
-<div>
-<p class="sd-num">14:08</p>
-<h3>Merged</h3>
-<p>7 of 7 checks green. Not risky, so no second model.</p>
-</div>
-<div>
-<p class="sd-num">14:09</p>
-<h3>Closed</h3>
-<p>Every command and its output on the ticket. The slot goes to the next one.</p>
-</div>
-</div>
-<p class="sd-foot">The architect wrote it on 29 November. It waited two days in the queue: most of a ticket’s life is waiting.</p>
-<aside class="notes">This is what the black box does, for one ticket, read off its GitHub timeline. The architect wrote it with the exact file and function and the commands that prove it, so a cheap model at maximum effort did it in seven minutes. Nobody touched it. The interesting number is the wait: two days in the queue, because the lab was being rebuilt. A fix like this one still needs the architect's live check on the lab before it counts as done.</aside>
-</section>
-
-<section class="sd">
-<h2>A preflight before the first token.</h2>
+<h2>Runner loop and ticket preflight</h2>
 <div class="sd-split">
 <div class="sd-card">
-<p class="sd-kicker">Checked before dispatch</p>
+<p class="sd-kicker">Runner · hourly-runner.sh (bash, no model)</p>
 <ul>
-<li>The ticket has steps, checks, files, and no open question</li>
-<li>Every path it names exists</li>
-<li>No command reads two inputs at once</li>
-<li>Every command parses</li>
-<li>No check row another ticket also claims</li>
-<li>No platform change without its operator twin</li>
+<li>Checks subscription quota via <code>usage-limits.py</code> before dispatch and pauses near window limits</li>
+<li>Orders ready tickets by milestone, priority, and issue number via <code>next-ticket.sh</code></li>
+<li>Claims the ticket and launches 1 worker in an isolated <code>.wt-*</code> git worktree</li>
+<li>Caps retries at 2 attempts before parking the ticket as <code>blocked</code></li>
 </ul>
 </div>
 <div class="sd-card">
-<p class="sd-kicker">Why</p>
-<h3>12 of 21 hand-backs were defects in the ticket, not in the code.</h3>
-<p>Each one cost a full session before it showed. A failed preflight parks the ticket without spending one.</p>
+<p class="sd-kicker">Preflight · lint-ticket.sh (before ready and dispatch)</p>
+<ul>
+<li>Verifies required sections (Steps, Files, Verify) and an empty Open questions block</li>
+<li>Confirms every referenced path exists on <code>origin/main</code></li>
+<li>Checks shell syntax (<code>bash -n</code>) and rejects commands reading multiple stdin streams</li>
+<li>Detects shared line-anchor collisions across open tickets and missing operator/platform twins</li>
+</ul>
 </div>
 </div>
-<aside class="notes">The linter turns the most common ticket mistakes into a script. The architect runs it before it marks a ticket ready, and the runner runs it again before dispatch. An error parks the ticket and does not count as an attempt.</aside>
+<p class="sd-foot">A failed preflight parks the ticket immediately without consuming model tokens or an attempt slot.</p>
+<aside class="notes">Running deterministic checks before launching an LLM session avoids burning subscription quota on stale paths, malformed commands, or conflicting edits. During execution, the implementer can invoke a read-only spec-keeper subagent when a step needs clarification against the spec.</aside>
 </section>
 
 <section class="sd sd-section">
 <div class="sd-row">
-<div><p class="sd-num">03</p><h2>Ship</h2><p class="sd-lead">Green CI is where checking starts, not where it ends.</p></div>
-<img src="img/factory-map-ship.svg" alt="The factory map with the Ship stage lit: risk check, reviewer, merge, roll out, verify live." style="width:1060px;flex:none">
+<div><p class="sd-num">03</p><h2>Ship</h2><p class="sd-lead">Risk-scoped pull request gates and live cluster verification.</p></div>
+<img src="img/factory-map-ship.svg" alt="The factory map highlighting the Ship stage: risk check, reviewer, merge, pin and roll out, and verify live." style="width:1060px;flex:none">
 </div>
-<aside class="notes">Two questions after the code is written: who should read it, and is it really live?</aside>
+<aside class="notes">After CI passes, the Ship stage routes pull requests by risk, rolls merged images to the dev cluster, and verifies live behavior.</aside>
 </section>
 
 <section class="sd">
-<h2>Risk decides who reads a pull request.</h2>
-<div class="sd-split">
-<div class="sd-card">
-<p class="sd-kicker">Most pull requests</p>
-<h3>Merge on green CI.</h3>
-<p>Docs, UI copy, tests, a new check: the session merges its own work once CI passes.</p>
-</div>
-<div class="sd-card">
-<p class="sd-kicker">Risky ones get a second model first</p>
-<h3>Security, resource definitions, sign-in, the Spark front door, CI workflows, anything breaking.</h3>
-<p>A blocking finding is fixed and reviewed once more. A second one sends the ticket back.</p>
-</div>
-</div>
-<p class="sd-punch">A gate on everything gets rubber-stamped. A gate on what can hurt gets read.</p>
-<aside class="notes">The reviewer runs on a different model family, so it does not share the writer’s blind spots. I can’t read a hundred pull requests a day, and I don’t have to.</aside>
-</section>
-
-<section class="sd sd-alert">
-<p class="sd-kicker">Ship</p>
-<h2>Merged is not live.</h2>
+<h2>Risk-scoped pull request gates</h2>
 <div class="sd-cards">
 <div class="sd-card">
-<p class="sd-kicker">Seven times</p>
-<h3>main went red on one image pin.</h3>
-<p>Fix: the pin and its golden test move in one change.</p>
+<p class="sd-kicker">Routine and digest-only pins</p>
+<h3>Merge on green CI</h3>
+<p>Digest-only image pin rollups skip model review. Docs, tests, and routine fixes squash-merge once required CI checks pass.</p>
 </div>
 <div class="sd-card">
-<p class="sd-kicker">13 Secrets</p>
-<h3>still held a credential after the fix merged.</h3>
-<p>Fix: a ticket closes on the lab’s answer, not on CI.</p>
+<p class="sd-kicker">Frontend changes</p>
+<h3>UI challenger vs guide</h3>
+<p>UI pull requests run a read-only free model against <code>build-plane/ui-guide.md</code> to flag token drift and layout inconsistencies.</p>
 </div>
 <div class="sd-card">
-<p class="sd-kicker">This morning</p>
-<h3>the runner ran scripts from four hours earlier.</h3>
-<p>Fix: its checkout follows main on every pass.</p>
+<p class="sd-kicker">Security-critical diffs</p>
+<h3>Cross-family Hy4 review</h3>
+<p>Auth, RBAC, workflows, CRDs, and agent execution classes require a bounded <code>Hy4</code> review (<code>runner-risk</code>). A second blocking finding returns the ticket.</p>
 </div>
 </div>
-<aside class="notes">The most common failure is not broken code. It is correct code that never reached the cluster. So every hour the architect checks recent deliveries against the live lab, and a ticket’s Verify section runs there.</aside>
+<p class="sd-foot">Risk classification is deterministic (<code>risk-check.sh</code>) based on touched file paths and diff patterns.</p>
+<aside class="notes">Focusing cross-family model review strictly on security-critical paths preserves subscription quota and keeps review attention on high-impact changes, while routine diffs rely on automated tests, linters, and contract checks.</aside>
+</section>
+
+<section class="sd">
+<h2>Live verification and nightly holdout</h2>
+<div class="sd-split">
+<div class="sd-card">
+<p class="sd-kicker">Dev lab check · Architect</p>
+<h3>Merged is checked live on k3s</h3>
+<ul>
+<li>Rolls merged image pins onto the local k3s lab cluster (context <code>stardelt-dev</code>)</li>
+<li>Checks live API endpoints, CRD status, OpenAPI contracts, and pod logs</li>
+<li>Files an evidence-backed bug ticket whenever cluster state diverges from <code>main</code></li>
+</ul>
+</div>
+<div class="sd-card">
+<p class="sd-kicker">Nightly holdout · stardelt-scenarios</p>
+<h3>External browser journeys</h3>
+<ul>
+<li>Deterministic Playwright scenarios run nightly against <code>alpha.dev.stardelt.io</code></li>
+<li>Scenario code lives outside agent-editable product repositories</li>
+<li>Scored 0, ½, or 1 with screenshots; failures surface as digest alerts and bug tickets</li>
+</ul>
+</div>
+</div>
+<aside class="notes">Passing unit tests and CI does not guarantee a working cluster deployment. Separating live lab checks and external Playwright holdout tests catches rollout drift, broken runtime configuration, and end-to-end regressions.</aside>
 </section>
 
 <section class="sd sd-section">
 <div class="sd-row">
-<div><p class="sd-num">04</p><h2>Learn</h2><p class="sd-lead">Every hand-back teaches the next ticket.</p></div>
-<img src="img/factory-map-learn.svg" alt="The factory map with the Learn stage lit: hand-back, scoreboard, proposed rule, lessons.md." style="width:1060px;flex:none">
+<div><p class="sd-num">04</p><h2>Learn</h2><p class="sd-lead">Classifying hand-backs into bounded rules and reusable skills.</p></div>
+<img src="img/factory-map-learn.svg" alt="The factory map highlighting the Learn stage: hand-back, scoreboard, proposed rule, and lessons.md." style="width:1060px;flex:none">
 </div>
-<aside class="notes">The factory gets better without anyone retraining a model. It learns through a short list of rules.</aside>
+<aside class="notes">Instead of appending to unbounded logs or prompt files, the build plane tracks structured failure classes, prunes rules under a hard cap, and encodes recurring workflows as skills.</aside>
 </section>
 
 <section class="sd">
-<h2>Six ways a ticket goes wrong.</h2>
+<h2>Failure taxonomy, playbook, and house skills</h2>
+<div class="sd-split">
 <table>
-<tr><th>Class</th><th>What happened</th></tr>
-<tr><td>D1</td><td>A name that does not exist: a file, a function, a make target</td></tr>
-<tr><td>D2</td><td>A permission nobody tested</td></tr>
-<tr><td>D3</td><td>A stale line number, or two tickets on the same check</td></tr>
-<tr><td>D4</td><td>A command that cannot run as written</td></tr>
-<tr><td>D5</td><td>A missing twin, or a test file missing from the list</td></tr>
-<tr><td>D6</td><td>Image pins and licences</td></tr>
+<tr><th>Class</th><th>Hand-back cause</th></tr>
+<tr><td>D1</td><td>Non-existent file, symbol, or make target</td></tr>
+<tr><td>D2</td><td>Untested RBAC or runtime permission</td></tr>
+<tr><td>D3</td><td>Stale line anchor or multi-ticket edit collision</td></tr>
+<tr><td>D4</td><td>Verification command invalid as written</td></tr>
+<tr><td>D5</td><td>Missing operator/platform twin or test file</td></tr>
+<tr><td>D6</td><td>Image pin or licence check mismatch</td></tr>
 </table>
-<p class="sd-foot">Every hand-back now carries its class.</p>
-<aside class="notes">Measured on the hand-backs of one week. The classes are the vocabulary: a session that gives a ticket back says which one, and the scoreboard counts them.</aside>
-</section>
-
-<section class="sd">
-<h2>A playbook of at most 40 rules.</h2>
-<div class="sd-cards">
 <div class="sd-card">
-<h3>Count</h3>
-<p>Every hand-back adds a hit to the rule it broke.</p>
-</div>
-<div class="sd-card">
-<h3>Propose</h3>
-<p>A cause seen twice becomes a proposed rule, as a pull request.</p>
-</div>
-<div class="sd-card">
-<h3>Merge</h3>
-<p>Only I merge a rule. When the book is full, the rule with the fewest hits goes.</p>
+<p class="sd-kicker">Bounded feedback loop</p>
+<ul>
+<li>Every hand-back logs its class and rule hit in <code>lessons-hits.tsv</code></li>
+<li>Recurring causes become PRs to <code>lessons.md</code> (capped at 40 rules; least-hit rule evicted when full)</li>
+<li>Multi-step procedures live in versioned house skills (<code>.opencode/skills/</code> and <code>.agents/skills/</code>)</li>
+<li>Only the maintainer merges changes to rules, prompts, or agent specs</li>
+</ul>
 </div>
 </div>
-<p class="sd-punch">The architect’s instructions were 10,960 lines this morning, mostly its own diary. Now they are 161.</p>
-<aside class="notes">A short, curated list beats a growing log. The agents read lessons.md before they write a ticket. They may count, and they may propose. They may not change their own rules.</aside>
-</section>
-
-<section class="sd">
-<p class="sd-kicker">Next</p>
-<h2>Skills that learn, models that disagree, a budget it watches.</h2>
-<div class="sd-cards">
-<div class="sd-card">
-<h3>A skill library</h3>
-<p>How we add a service or change an API, as skills every agent loads. A failure proposes a change to a skill. It stays on trial until a later session used it and merged green.</p>
-</div>
-<div class="sd-card">
-<h3>Adversarial review</h3>
-<p>The reviewer always runs on another model than the author. A bigger change gets more lenses: sceptic, architect, minimalist. It gives a verdict, never edits.</p>
-</div>
-<div class="sd-card">
-<h3>A budget guard</h3>
-<p>The fleet reads its own subscription use per window and stops starting sessions before a limit, instead of failing halfway.</p>
-</div>
-</div>
-<p class="sd-foot">After poteto’s adversarial-review and brainmaxxing skills, both MIT.</p>
-<aside class="notes">The playbook taught the factory to write better tickets. The next step teaches it to build better: the house skills already exist, and now every agent finds them. The learning loop follows poteto's brainmaxxing: reflect after a session, prune periodically, and turn a lesson into a script or a lint rule before writing it down as prose. Adversarial review follows poteto's noodle. The budget guard exists because a stronger model drains a shared subscription fast, and a session that dies at the limit wastes the whole ticket.</aside>
-</section>
-
-<section class="sd">
-<h2>The scoreboard, last 14 days.</h2>
-<div class="sd-cards">
-<div class="sd-card">
-<div class="sd-big" style="font-size:104px;color:#7a8aff">1,799</div>
-<p>sessions</p>
-</div>
-<div class="sd-card">
-<div class="sd-big" style="font-size:104px;color:#7a8aff">1,565</div>
-<p>tickets closed</p>
-</div>
-<div class="sd-card">
-<div class="sd-big" style="font-size:104px;color:#7a8aff">12.5%</div>
-<p>handed back</p>
-</div>
-<div class="sd-card">
-<div class="sd-big" style="font-size:104px;color:#7a8aff">262</div>
-<p>times the queue ran dry</p>
-</div>
-</div>
-<aside class="notes">The last number is the lesson. Building is no longer the bottleneck. Writing good tickets is, which is why the preflight and the playbook sit in front of the queue.</aside>
+<aside class="notes">Whenever a failure can be prevented mechanically, it is added to lint-ticket.sh or CI first. Prose rules in lessons.md stay capped at 40 entries so agent context stays compact, and domain workflows such as add-service, change-api, and change-frontend are loaded on demand as skills.</aside>
 </section>
 
 <section class="sd sd-section">
 <div class="sd-row">
-<div><p class="sd-num">05</p><h2>You stay in the loop</h2><p class="sd-lead">Dark means unattended, not unwatched.</p></div>
-<img src="img/factory-map-you.svg" alt="The factory map with the top band lit: you decide, answer one plain question, merge every rule change, and read the morning digest." style="width:1060px;flex:none">
+<div><p class="sd-num">05</p><h2>Maintainer control</h2><p class="sd-lead">Structured escalations, reversible defaults, and host isolation.</p></div>
+<img src="img/factory-map-you.svg" alt="The factory map highlighting the top Maintainer control band: direction, plain questions, rule approval, and morning digest." style="width:1060px;flex:none">
 </div>
-<aside class="notes">Everything above runs without me. This section is about how it stops for me, and only when it should.</aside>
+<aside class="notes">Automation pauses explicitly when product judgment, security decisions, spend, or rule modifications are required.</aside>
 </section>
 
 <section class="sd">
-<h2>One plain question.</h2>
+<h2>Escalations, defaults, and daily digest</h2>
 <div class="sd-split">
 <div class="sd-card">
-<p class="sd-kicker">What reaches me</p>
-<h3>Can people who may only view a Spark cluster also run code on it?</h3>
-<p>A: no, viewing only (recommended).  B: yes.  Reversible: yes.</p>
-</div>
-<div class="sd-card">
-<p class="sd-kicker">The rule</p>
+<p class="sd-kicker">needs-maintainer contract</p>
 <ul>
-<li>One question, ending in a question mark</li>
-<li>The options and a recommendation</li>
-<li>No jargon without half a sentence that explains it</li>
-<li>Reversible: yes or no</li>
-</ul>
-</div>
-</div>
-<aside class="notes">A question I can’t understand costs a day. This is a real one from this week; I answered it in one word.</aside>
-</section>
-
-<section class="sd">
-<h2>Silence has a default.</h2>
-<div class="sd-cards">
-<div class="sd-card">
-<h3>72 h</h3>
-<p>A reversible question with no answer gets its recommendation applied, and the ticket says so.</p>
-</div>
-<div class="sd-card">
-<h3>Never</h3>
-<p>Security, money, licences, deleting data and anything public wait for a real answer.</p>
-</div>
-</div>
-<aside class="notes">Without a default, a busy week stops the factory. With one, I only have to read what I would actually decide differently.</aside>
-</section>
-
-<section class="sd">
-<h2>The morning digest.</h2>
-<div class="sd-split">
-<div class="sd-card">
-<p class="sd-kicker">One pinned issue, rewritten at 06:30</p>
-<ul>
-<li>Needs you: every open question, oldest first</li>
-<li>Shipped: what closed yesterday</li>
-<li>Factory: the scoreboard, one line</li>
-<li>Red flags: main red, an empty queue, an old question</li>
+<li>One plain question ending in <code>?</code>, with options and a recommendation</li>
+<li>Tagged <code>reversible: yes</code> or <code>reversible: no</code></li>
+<li>Reversible questions apply the recommendation after 72 h of silence and record it on the issue</li>
+<li>Security, spend, licences, data deletion, and public actions always wait for explicit approval</li>
 </ul>
 </div>
 <div class="sd-card">
-<p class="sd-kicker">And the rules</p>
-<h3>The factory proposes its rules. I merge them.</h3>
-<p>A change to a prompt or to the playbook arrives as a pull request with my label. No agent merges it.</p>
+<p class="sd-kicker">Morning digest · 06:30</p>
+<ul>
+<li>One pinned GitHub issue rewritten daily by <code>digest.sh</code></li>
+<li>Lists open maintainer questions (oldest first), closed tickets, queue health, and red flags</li>
+<li>Flags broken <code>main</code>, stalled queues, aged questions, and failed nightly holdout runs</li>
+<li>Rule and prompt PRs wait for manual maintainer merge</li>
+</ul>
 </div>
 </div>
-<aside class="notes">I get a notification only when Needs you or Red flags has something in it. On a quiet day, nothing arrives.</aside>
+<aside class="notes">Structured escalation prevents low-context blockers from sitting in the queue while ensuring irreversible or security-sensitive actions never proceed on a timeout.</aside>
 </section>
 
 <section class="sd">
-<h2>One workstation, six units.</h2>
+<h2>Workstation services and recovery model</h2>
 <table>
-<tr><th>Unit</th><th>Does</th><th>Bounds</th></tr>
-<tr><td>runner</td><td>Always on. Fills a free slot within 20 seconds.</td><td>3 sessions, 12 GB, 4 cores</td></tr>
-<tr><td>architect</td><td>On the hour, every hour.</td><td>1 session, 6 GB, 1.5 cores</td></tr>
-<tr><td>digest</td><td>06:30 every morning.</td><td>—</td></tr>
-<tr><td>project-sync</td><td>Daily: every open issue on the board.</td><td>—</td></tr>
-<tr><td>gc</td><td>Daily: build caches and agent scratch.</td><td>—</td></tr>
-<tr><td>scenarios</td><td>04:00 nightly: a demo journey in a real browser, scored.</td><td>—</td></tr>
+<tr><th>systemd unit</th><th>Schedule</th><th>Responsibility</th><th>Resource bounds</th></tr>
+<tr><td><code>stardelt-runner</code></td><td>Always on (20 s poll)</td><td>Quota check, preflight, 1 implementer worker</td><td>12 GB RAM, 4 cores</td></tr>
+<tr><td><code>stardelt-architect</code></td><td>Every 4 h</td><td>Refine handoffs, verify live lab, classify hand-backs</td><td>6 GB RAM, 1.5 cores</td></tr>
+<tr><td><code>stardelt-scenarios</code></td><td>03:33 UTC nightly</td><td>Playwright holdout journeys against demo cluster</td><td>Unattended script</td></tr>
+<tr><td><code>stardelt-gc</code></td><td>04:15 daily</td><td>Clean build caches and temporary scratch state</td><td>Unattended script</td></tr>
+<tr><td><code>stardelt-project-sync</code></td><td>05:05 daily</td><td>Sync open issues to GitHub project board</td><td>Unattended script</td></tr>
+<tr><td><code>stardelt-digest</code></td><td>06:30 Europe/Berlin</td><td>Rewrite pinned daily status and alert issue</td><td>Unattended script</td></tr>
 </table>
-<p class="sd-foot">I watch from anywhere: a terminal workspace, a private network, and a phone notification when an agent waits for me.</p>
-<aside class="notes">systemd user units, nothing fancy. The caps are there because the platform’s own Kubernetes runs on the same machine. The model is pinned in the unit, there are two attempts per ticket, one compile cache serves every session, and a runner restart leaves running sessions alone. I watch from anywhere: herdr on tmux keeps every agent’s pane alive, Tailscale and mosh reach it from the laptop or the phone, and a small hook pushes a notification when a session waits for me.</aside>
-</section>
-
-<section class="sd">
-<h2>The day and the week.</h2>
-<div class="sd-figure">
-<img src="img/schedule.svg" alt="One day in UTC: the runner is always on and keeps two implementer sessions busy, the architect starts every hour, the visionist loop every two hours, the board sync at 05:05 and the cache cleanup at 04:15. Once a week, on Thursday from 13:08 to 18:00, the deep review runs.">
-<p class="sd-caption">Busy around the clock on one workstation. The most expensive model works once a week.</p>
-</div>
-<aside class="notes">Busy around the clock on one workstation. The most expensive model works once a week, in the five hours before its quota resets. Not on the picture yet: the morning digest at 06:30 Berlin time.</aside>
-</section>
-
-<section class="sd sd-alert">
-<p class="sd-kicker">What broke</p>
-<h2>Every rule was paid for.</h2>
-<div class="sd-cards">
-<div class="sd-card">
-<p class="sd-kicker">Two agents</p>
-<h3>built the same thing twice.</h3>
-<p>Fix: lanes, and a “claiming” comment before any work.</p>
-</div>
-<div class="sd-card">
-<p class="sd-kicker">Three sessions</p>
-<h3>restarted Kubernetes.</h3>
-<p>Fix: memory and CPU caps on the units.</p>
-</div>
-<div class="sd-card">
-<p class="sd-kicker">A model</p>
-<h3>was geo-blocked overnight.</h3>
-<p>Fix: pin the model in the unit.</p>
-</div>
-<div class="sd-card">
-<p class="sd-kicker">A parked ticket</p>
-<h3>was picked up again every minute.</h3>
-<p>Fix: the queue skips anything waiting for me.</p>
-</div>
-</div>
-<p class="sd-punch">The lab’s disk died. Tickets, rules and code lived on GitHub: two days later the factory ran again on a new machine.</p>
-<aside class="notes">Every rule in this setup was paid for by something that broke. A ticket waiting for my merge looked ready, so the runner kept starting sessions that could only give it back. And at the end of November the lab’s SSD died. Everything that decides — tickets, rules, prompts, code — was on GitHub, so the rebuild took two days, not weeks. What we lost were a few agent files that lived only on that disk; they go into git next.</aside>
-</section>
-
-<section class="sd">
-<h2>Next: checks the agents never see.</h2>
-<div class="sd-split">
-<div class="sd-card">
-<p class="sd-kicker">Holdout scenarios</p>
-<ul>
-<li>Five journeys through the public demo</li>
-<li>Run every night in a real browser, on another model</li>
-<li>Scored 0, ½ or 1, with a screenshot</li>
-<li>Kept outside the code the agents edit</li>
-</ul>
-</div>
-<div class="sd-card">
-<p class="sd-kicker">Why</p>
-<h3>“The ticket is closed” and “a person can do it” are different facts.</h3>
-<p>One night every ticket was closed and every check was green, and the demo notebook hung on its first cell.</p>
-</div>
-</div>
-<aside class="notes">The score is never a merge gate. A journey at zero two nights running becomes a bug ticket, written from the screenshot.</aside>
-</section>
-
-<section class="sd sd-section">
-<div class="sd-num">06</div>
-<h2>Build it with us</h2>
-<aside class="notes">The factory builds most of stardelt, and people decide what it builds. This last part is for you: where to start, how AI assistants fit, and how to write an issue that anyone, or any agent, can build.</aside>
-</section>
-
-<section class="sd">
-<h2>Good ways to start</h2>
-<div class="sd-steps">
-<div>
-<h3>Try the quickstart</h3>
-<p>A fresh pair of eyes finds things the maintainers cannot.</p>
-</div>
-<div>
-<h3>Fix a page</h3>
-<p>Every page has an Edit this page link.</p>
-</div>
-<div>
-<h3>Pick up an issue</h3>
-<p>Issues labelled ready-to-implement list the exact files, steps and checks.</p>
-</div>
-</div>
-<aside class="notes">Three ways in, in the order of least effort: use it and report what went wrong, fix a page, or take a whole issue. Installing and reporting is the most useful thing a newcomer can do, because the maintainers can no longer see their own documentation. On an issue, comment "claiming" so nobody builds it twice.</aside>
-</section>
-
-<section class="sd sd-quote">
-<h2>AI assistants are welcome.</h2>
-<p class="sd-lead">Name the model in the description, so a reviewer knows what to check more closely — and you are the author.</p>
-<aside class="notes">Assistants are welcome on two conditions. Name the model in the description, or as a Model trailer naming the provider and the model. And you are the author: run the checks yourself and answer the review yourself, because a green transcript is not evidence.</aside>
-</section>
-
-<section class="sd">
-<h2>An issue anyone can build</h2>
-<div class="sd-cards">
-<div class="sd-card">
-<h3>Name the file and symbol</h3>
-<p>Name the file, symbol and line, never "the controller".</p>
-</div>
-<div class="sd-card">
-<h3>Give the exact command and its output</h3>
-<p>"It works" cannot be checked.</p>
-</div>
-<div class="sd-card">
-<h3>One issue, one pull request</h3>
-<p>Up to about 150 lines, because small changes get merged.</p>
-</div>
-</div>
-<aside class="notes">An issue is ready when someone who has never seen the repository can do the work without asking a question. That means naming the file, symbol and line, giving the exact command and its expected output, and keeping one issue to one pull request. Run every command yourself before you paste it, so the issue cannot teach people to improvise.</aside>
+<p class="sd-foot">Durable state lives in GitHub (code, issues, labels, prompts, agent configs); a host rebuild restores the factory from git without losing queue state.</p>
+<aside class="notes">All six jobs run as systemd user units alongside the local k3s lab cluster. CPU and memory limits protect Kubernetes workloads on the same host, host firewall and Kubernetes NetworkPolicies isolate lab egress, and keeping all agent definitions and state in git makes workstation recovery straightforward.</aside>
 </section>
 
 <section class="sd sd-cover">
-<p class="sd-kicker">everything in the open</p>
+<p class="sd-kicker">Public repositories and documentation</p>
 <h1>github.com/stardelt</h1>
-<p class="sd-lead">The product, the tickets and every pull request the agents opened.</p>
+<p class="sd-lead">Source code, public issue queue, pull requests, and developer documentation at stardelt.io/docs/developer.</p>
 <img class="sd-wordmark" src="../shared/logo-wordmark-dark.svg" alt="stardelt">
-<aside class="notes">Every ticket in this talk is public. Read one, and you have seen how the factory thinks. The ticket rules are in the developer guide at stardelt.io/docs/developer. Questions welcome.</aside>
+<aside class="notes">Product repositories, issues, and pull requests are public under github.com/stardelt, and the ticket format and development conventions are documented at stardelt.io/docs/developer.</aside>
 </section>
 </div></div>
 <script src="../vendor/reveal/reveal.js"></script>
