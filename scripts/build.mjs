@@ -45,7 +45,7 @@ h1 { margin: 0 0 8px; font-family: 'Space Grotesk', Arial, sans-serif; font-size
 .card p { margin: 0 0 12px; font-size: 18px; line-height: 1.5; color: #b0b5bd; }
 .card time { font-size: 14px; color: #8e949e; }
 .card:hover { border-color: #7a8aff; }
-footer { max-width: 880px; margin: 40px auto 0; margin-top: 40px; font-size: 14px; color: #8e949e; }
+footer { max-width: 880px; margin: 40px auto 0; font-size: 14px; color: #8e949e; }
 footer a { color: #7a8aff; }
 </style>
 </head>

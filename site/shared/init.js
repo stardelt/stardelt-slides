@@ -3,5 +3,5 @@ Reveal.initialize({
   center: false, display: 'flex', hash: true,
   transition: 'fade', backgroundTransition: 'fade',
   controls: true, progress: true, slideNumber: 'c/t',
-  plugins: [RevealNotes].concat(window.RevealMarkdown ? [RevealMarkdown] : []),
+  plugins: [RevealNotes],
 });
